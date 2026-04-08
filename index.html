@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>俄羅斯方塊</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<main class="app">
+		<header class="header">
+			<h1>俄羅斯方塊</h1>
+		</header>
+
+		<section class="game-layout">
+			<!-- 左側：Hold -->
+			<aside class="panel">
+				<h2>HOLD</h2>
+				<canvas id="holdCanvas" width="160" height="160"></canvas>
+
+				<div class="stats">
+					<div class="stat">
+						<div class="label">SCORE</div>
+						<div class="value" id="scoreEl">0</div>
+					</div>
+					<div class="stat">
+						<div class="label">LINES</div>
+						<div class="value" id="linesEl">0</div>
+					</div>
+					<div class="stat">
+						<div class="label">LEVEL</div>
+						<div class="value" id="levelEl">1</div>
+					</div>
+					<div class="stat">
+						<div class="label">HIGH</div>
+						<div class="value" id="highEl">0</div>
+					</div>
+				</div>
+
+				<div class="buttons">
+					<button id="btnStart" type="button">Start</button>
+					<button id="btnPause" type="button">Pause</button>
+				</div>
+			</aside>
+
+			<!-- 中間：主棋盤 -->
+			<section class="board-wrap">
+				<canvas id="boardCanvas" width="360" height="720"></canvas>
+				<div class="overlay" id="overlay">
+					<div class="overlay-box">
+						<div class="overlay-title" id="overlayTitle">PAUSED</div>
+						<div class="overlay-text" id="overlayText">Press P to resume</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 右側：Next + Controls -->
+			<aside class="panel">
+				<h2>NEXT</h2>
+				<canvas id="nextCanvas" width="160" height="400"></canvas>
+
+				<h2 class="mt">CONTROLS</h2>
+				<ul class="controls">
+					<li><b>← / →</b>：移動（支援長按）</li>
+					<li><b>Space</b>：直接落地</li>
+					<li><b>X / ↑</b>：順時針旋轉</li>
+					<li><b>Z</b>：逆時針旋轉</li>
+					<li><b>A</b>：180 度旋轉</li>
+					<li><b>C</b>：Hold（保留方塊）</li>
+				</ul>
+			</aside>
+		</section>
+
+		<footer class="footer">
+			&copy; JS term project 110705053 &nbsp; |  &nbsp; All Rights Reserved.
+		</footer>
+	</main>
+
+	<script src="tetris.js"></script>
+</body>
+</html>
